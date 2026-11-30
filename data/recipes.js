@@ -1,0 +1,11 @@
+export const recipes = [
+ {id:'mushroom-skewer',name:'Mushroom Skewer',category:'Food',ingredients:[{id:'hylian-shroom',qty:3}],hearts:4,stamina:0,effect:null,notes:'Any mushroom works; mix varieties for a colorful skewer.'},
+ {id:'spicy-mushroom-skewer',name:'Spicy Mushroom Skewer',category:'Food',ingredients:[{id:'sunshroom',qty:2},{id:'spicy-pepper',qty:2}],hearts:5,effect:{name:'Cold Resistance',level:2,duration:'08:20'},notes:'Swap Sunshrooms for any cold-resistant ingredient.'},
+ {id:'hearty-fish-skewer',name:'Hearty Fish Skewer',category:'Food',ingredients:[{id:'hearty-salmon',qty:1},{id:'hyrule-bass',qty:2}],hearts:12,tempHearts:4,notes:'Hearty ingredients fully restore hearts and add bonus hearts.'},
+ {id:'meat-and-rice',name:'Meat and Rice Bowl',category:'Food',ingredients:[{id:'raw-meat',qty:2},{id:'rock-salt',qty:1}],hearts:8,notes:'A dependable early-game meal.'},
+ {id:'mighty-steamed-mushroom',name:'Mighty Steamed Mushroom',category:'Food',ingredients:[{id:'mighty-thistle',qty:3},{id:'hylian-shroom',qty:1}],hearts:5,effect:{name:'Attack Up',level:2,duration:'04:10'},notes:'Use more Mighty Thistles to increase the effect level.'},
+ {id:'bright-elixir',name:'Bright Elixir',category:'Elixir',ingredients:[{id:'brightcap',qty:1},{id:'restless-cricket',qty:1},{id:'monster-part',qty:1}],hearts:0,effect:{name:'Glow',level:1,duration:'05:00'},notes:'Any monster part sets the elixir duration.'},
+ {id:'enduring-elixir',name:'Enduring Elixir',category:'Elixir',ingredients:[{id:'restless-cricket',qty:1},{id:'hearty-truffle',qty:1}],hearts:0,tempStamina:1,effect:{name:'Extra Stamina',level:1,duration:'02:00'},notes:'Enduring ingredients add a temporary stamina wheel.'},
+ {id:'sneaky-elixir',name:'Sneaky Elixir',category:'Elixir',ingredients:[{id:'sneaky-river-snail',qty:1},{id:'restless-cricket',qty:1},{id:'monster-part',qty:1}],hearts:0,effect:{name:'Stealth Up',level:2,duration:'08:20'},notes:'Substitute Silent Shrooms or Sunset Fireflies when available.'},
+ {id:'spicy-elixir',name:'Spicy Elixir',category:'Elixir',ingredients:[{id:'hot-footed-frog',qty:1},{id:'monster-part',qty:1}],hearts:0,effect:{name:'Cold Resistance',level:1,duration:'04:20'},notes:'A lightweight travel elixir for snowy regions.'}
+];
