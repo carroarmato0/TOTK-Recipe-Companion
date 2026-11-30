@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getRecipeMatch, filterAndSortRecipes, validateCatalog } from '../src/matcher.js';
+import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes } from '../src/matcher.js';
+import { formatRecipeShare, parseRecipeShare } from '../src/share.js';
+import { ingredients } from '../data/ingredients.js';
+import { recipes as catalogRecipes } from '../data/recipes.js';
 
 const recipes = [{ id:'skewer', name:'Mushroom Skewer', category:'Food', ingredients:[{id:'hylian-shroom', qty:3}], effect:null }, { id:'spicy', name:'Spicy Mushroom Skewer', category:'Food', ingredients:[{id:'sunshroom',qty:2},{id:'spicy-pepper',qty:2}], effect:{name:'Cold Resistance',level:1} }];
 
@@ -19,4 +22,41 @@ test('filters by category/effect/search and prioritizes makeable', () => {
 test('validates catalog shape and unique ingredient ids', () => {
   assert.equal(validateCatalog([{id:'a',name:'A',category:'Food',ingredients:[]}]).valid, true);
   assert.equal(validateCatalog([{id:'a',name:'A'}, {id:'a',name:'B'}]).valid, false);
+});
+
+test('matches a group requirement using any catalog member', () => {
+  const recipe = { id:'fruit', name:'Fruit Skewer', ingredients:[{group:'fruit', label:'Any fruit', qty:2}] };
+  const catalog = [{id:'apple', name:'Apple', groups:['fruit']}, {id:'wildberry', name:'Wildberry', groups:['fruit']}];
+  const match = getRecipeMatch(recipe, { apple:1, wildberry:1 }, catalog);
+  assert.equal(match.makeable, true);
+  assert.deepEqual(match.missing, []);
+  assert.equal(match.maxCrafts, 1);
+});
+
+test('names missing groups clearly', () => {
+  const recipe = { id:'monster', name:'Monster Elixir', ingredients:[{group:'monster-part', label:'Any monster part', qty:2}] };
+  const catalog = [{id:'horn', name:'Bokoblin Horn', groups:['monster-part']}];
+  assert.deepEqual(getRecipeMatch(recipe, {horn:1}, catalog).missing, [{group:'monster-part', label:'Any monster part', quantity:1}]);
+});
+
+test('filters favorites when requested', () => {
+  const result = filterAndSortRecipes(recipes, {}, { favoritesOnly:true, favorites:new Set(['spicy']) });
+  assert.deepEqual(result.map(recipe => recipe.id), ['spicy']);
+});
+
+test('formats and parses shareable recipe links', () => {
+  assert.equal(formatRecipeShare('mushroom-skewer'), '#recipe=mushroom-skewer');
+  assert.equal(parseRecipeShare('https://example.test/#recipe=mushroom-skewer'), 'mushroom-skewer');
+  assert.equal(parseRecipeShare('https://example.test/'), null);
+});
+
+test('validates shipped catalog references and recipe ids', () => {
+  assert.equal(validateCatalog(ingredients).valid, true);
+  assert.equal(validateRecipes(catalogRecipes, ingredients).valid, true);
+});
+
+test('rejects duplicate recipe ids and unresolved ingredients', () => {
+  const catalog = [{id:'apple', name:'Apple'}];
+  assert.equal(validateRecipes([{id:'a', ingredients:[{id:'missing', qty:1}]}], catalog).valid, false);
+  assert.equal(validateRecipes([{id:'a', ingredients:[]}, {id:'a', ingredients:[]}], catalog).valid, false);
 });

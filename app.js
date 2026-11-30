@@ -1,17 +1,71 @@
 import { ingredients } from './data/ingredients.js';
 import { recipes } from './data/recipes.js';
-import { filterAndSortRecipes } from './src/matcher.js';
+import { filterAndSortRecipes, validateRecipes } from './src/matcher.js';
+import { formatRecipeShare, parseRecipeShare } from './src/share.js';
 
-const $ = s => document.querySelector(s); const inventory = JSON.parse(localStorage.getItem('totk-inventory') || '{}');
+const $ = selector => document.querySelector(selector);
+const readStore = key => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } };
+const inventory = readStore('totk-inventory');
+const favorites = new Set(JSON.parse(localStorage.getItem('totk-favorites') || '[]'));
 const ingredientById = Object.fromEntries(ingredients.map(item => [item.id, item]));
-const state = { category:'All', effect:'All', search:'', sort:'name', makeableFirst:true, ingredientSearch:'', ingredientCategory:'All' };
-function save(){localStorage.setItem('totk-inventory',JSON.stringify(inventory));}
-function fillOptions(){[...new Set(ingredients.map(i=>i.category))].sort().forEach(c=>$('#ingredient-category').insertAdjacentHTML('beforeend',`<option>${c}</option>`)); [...new Set(recipes.map(r=>r.effect?.name).filter(Boolean))].sort().forEach(e=>$('#effect-filter').insertAdjacentHTML('beforeend',`<option>${e}</option>`));}
-function renderIngredients(){const list=ingredients.filter(i=>(state.ingredientCategory==='All'||i.category===state.ingredientCategory)&&i.name.toLowerCase().includes(state.ingredientSearch.toLowerCase())); $('#ingredient-list').innerHTML=list.map(i=>{const qty=inventory[i.id]||0;return `<div class="ingredient ${qty?'selected':''}" data-id="${i.id}" role="group" aria-label="${i.name}, quantity ${qty}"><span class="emoji">${i.emoji}</span><span class="ingredient-name">${i.name}</span><span class="qty-control"><button type="button" data-action="minus" aria-label="Remove one ${i.name}">−</button><span class="qty">${qty}</span><button type="button" data-action="plus" aria-label="Add one ${i.name}">+</button></span></div>`}).join('') || '<p class="status">No ingredients found.</p>'; $('#inventory-status').textContent=`${Object.values(inventory).reduce((a,b)=>a+b,0)} ingredient${Object.values(inventory).reduce((a,b)=>a+b,0)===1?'':'s'} in your pack`;
+const state = { category:'All', effect:'All', search:'', sort:'name', makeableFirst:true, favoritesOnly:false, ingredientSearch:'', ingredientCategory:'All' };
+const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
+const saveInventory = () => localStorage.setItem('totk-inventory', JSON.stringify(inventory));
+const saveFavorites = () => localStorage.setItem('totk-favorites', JSON.stringify([...favorites]));
+const imageFor = item => item?.image || `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><rect width="120" height="90" rx="16" fill="#d9eeea"/><text x="60" y="62" text-anchor="middle" font-size="48">${item?.emoji || '✦'}</text></svg>`)}`;
+const requirementName = requirement => requirement.group ? requirement.label : ingredientById[requirement.id]?.name || requirement.id;
+const requirementLine = requirement => `${requirement.qty} × ${requirementName(requirement)}`;
+
+function fillOptions() {
+  [...new Set(ingredients.map(item => item.category))].sort().forEach(category => $('#ingredient-category').insertAdjacentHTML('beforeend', `<option>${escapeHtml(category)}</option>`));
+  [...new Set(recipes.map(recipe => recipe.effect?.name).filter(Boolean))].sort().forEach(effect => $('#effect-filter').insertAdjacentHTML('beforeend', `<option>${escapeHtml(effect)}</option>`));
 }
-function renderRecipes(){const results=filterAndSortRecipes(recipes,inventory,state);$('#recipe-count').textContent=`${results.length} of ${recipes.length}`;$('#results-summary').textContent=results.length?`${results.filter(r=>r.makeable).length} ready to cook · ${results.filter(r=>!r.makeable).length} to discover`:'No recipes match these filters.';$('#recipe-grid').innerHTML=results.map(r=>`<article class="recipe-card ${r.makeable?'makeable':''}" data-recipe="${r.id}" tabindex="0" role="button"><div class="card-top"><span class="badge ${r.category==='Elixir'?'elixir':''}">${r.category}</span>${r.makeable?'<span class="badge">Ready</span>':''}</div><h3>${r.name}</h3><p class="ingredients-line">${r.ingredients.map(i=>`${i.qty} × ${ingredientById[i.id]?.name||i.id}`).join(' · ')}</p><div class="card-foot"><span>${r.hearts?`♡ ${r.hearts} hearts`:r.effect?`✦ ${r.effect.name}`:'Simple restore'}</span><span class="${r.makeable?'':'missing'}">${r.makeable?'Make now':`Missing ${r.missing.reduce((a,m)=>a+m.quantity,0)}`}</span></div></article>`).join('');}
-function render(){renderIngredients();renderRecipes();}
-function openRecipe(id){const r=recipes.find(x=>x.id===id);const match=filterAndSortRecipes([r],inventory,{})[0];$('#dialog-content').innerHTML=`<div class="dialog-inner"><p class="eyebrow">${r.category.toUpperCase()} · RECIPE CARD</p><h2>${r.name}</h2><p class="ingredients-line">${r.ingredients.map(i=>`${i.qty} × ${ingredientById[i.id]?.name||i.id}`).join(' · ')}</p><div class="detail-grid"><div class="detail"><strong>${r.hearts||'—'}</strong><small>hearts restored</small></div><div class="detail"><strong>${r.stamina||'—'}</strong><small>stamina</small></div><div class="detail"><strong>${r.tempHearts||'—'}</strong><small>temporary hearts</small></div><div class="detail"><strong>${r.tempStamina||'—'}</strong><small>temporary stamina</small></div></div>${r.effect?`<h3>✦ ${r.effect.name}</h3><p>Level ${r.effect.level} · ${r.effect.duration}</p>`:''}<h3>Ingredients</h3><ul class="detail-list">${r.ingredients.map(i=>`<li>${i.qty} × ${ingredientById[i.id]?.name||i.id} ${inventory[i.id]>=i.qty?'✓':`<span class="missing">(${i.qty-(inventory[i.id]||0)} missing)</span>`}</li>`).join('')}</ul><p class="notes">${r.notes||'Experiment with ingredient groups to discover variations.'}</p></div>`;$('#recipe-dialog').showModal();}
-$('#clear-inventory').onclick=()=>{Object.keys(inventory).forEach(k=>delete inventory[k]);save();render()};$('#ingredient-search').oninput=e=>{state.ingredientSearch=e.target.value;renderIngredients()};$('#ingredient-category').onchange=e=>{state.ingredientCategory=e.target.value;renderIngredients()};$('#recipe-search').oninput=e=>{state.search=e.target.value;renderRecipes()};$('#recipe-category').onchange=e=>{state.category=e.target.value;renderRecipes()};$('#effect-filter').onchange=e=>{state.effect=e.target.value;renderRecipes()};$('#sort-recipes').onchange=e=>{state.sort=e.target.value;renderRecipes()};$('#makeable-first').onchange=e=>{state.makeableFirst=e.target.checked;renderRecipes()};$('#close-dialog').onclick=()=>$('#recipe-dialog').close();$('#recipe-dialog').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
-$('#ingredient-list').onclick=e=>{const row=e.target.closest('.ingredient');if(!row)return;const id=row.dataset.id;const delta=e.target.closest('[data-action]')?.dataset.action==='minus'?-1:1;inventory[id]=Math.max(0,(inventory[id]||0)+delta);if(!inventory[id])delete inventory[id];save();render()};$('#recipe-grid').onclick=e=>{const card=e.target.closest('.recipe-card');if(card)openRecipe(card.dataset.recipe)};$('#recipe-grid').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.recipe-card')){e.preventDefault();openRecipe(e.target.closest('.recipe-card').dataset.recipe)}};
-fillOptions();render();
+function renderIngredients() {
+  const list = ingredients.filter(item => (state.ingredientCategory === 'All' || item.category === state.ingredientCategory) && item.name.toLowerCase().includes(state.ingredientSearch.toLowerCase()));
+  $('#ingredient-list').innerHTML = list.map(item => {
+    const quantity = inventory[item.id] || 0;
+    return `<div class="ingredient ${quantity ? 'selected' : ''}" data-id="${item.id}" role="group" aria-label="${escapeHtml(item.name)}, quantity ${quantity}"><img class="ingredient-image" src="${imageFor(item)}" alt="" loading="lazy" onerror="this.src='${imageFor()}'"><span class="ingredient-name">${escapeHtml(item.name)}</span><span class="qty-control"><button type="button" data-action="minus" aria-label="Remove one ${escapeHtml(item.name)}">−</button><span class="qty">${quantity}</span><button type="button" data-action="plus" aria-label="Add one ${escapeHtml(item.name)}">+</button></span></div>`;
+  }).join('') || '<p class="status">No ingredients found.</p>';
+  const total = Object.values(inventory).reduce((sum, quantity) => sum + quantity, 0);
+  $('#inventory-status').textContent = `${total} ingredient${total === 1 ? '' : 's'} in your pack`;
+}
+function getResults() { return filterAndSortRecipes(recipes, inventory, { ...state, favorites, catalog: ingredients }); }
+function renderRecipes() {
+  const results = getResults();
+  $('#recipe-count').textContent = `${results.length} of ${recipes.length}`;
+  $('#results-summary').textContent = results.length ? `${results.filter(recipe => recipe.makeable).length} ready to cook · ${results.filter(recipe => !recipe.makeable).length} to discover` : 'No recipes match these filters.';
+  $('#recipe-grid').innerHTML = results.map(recipe => `<article class="recipe-card ${recipe.makeable ? 'makeable' : ''}" data-recipe="${recipe.id}"><div class="card-top"><span class="badge ${recipe.category === 'Elixir' ? 'elixir' : ''}">${escapeHtml(recipe.category)}</span><button class="favorite-button" type="button" data-favorite="${recipe.id}" aria-label="${favorites.has(recipe.id) ? 'Remove' : 'Save'} ${escapeHtml(recipe.name)} ${favorites.has(recipe.id) ? 'from' : 'to'} favorites" aria-pressed="${favorites.has(recipe.id)}">${favorites.has(recipe.id) ? '★' : '☆'}</button>${recipe.makeable ? '<span class="badge">Ready</span>' : ''}</div><button class="recipe-card-main" type="button" data-open-recipe="${recipe.id}"><img class="recipe-image" src="${imageFor(ingredientById[recipe.ingredients.find(item => item.id)?.id])}" alt="" loading="lazy" onerror="this.src='${imageFor()}'"><h3>${escapeHtml(recipe.name)}</h3><p class="ingredients-line">${recipe.ingredients.map(requirementLine).map(escapeHtml).join(' · ')}</p><div class="card-foot"><span>${recipe.hearts ? `♡ ${recipe.hearts} hearts` : recipe.effect ? `✦ ${escapeHtml(recipe.effect.name)}` : 'Simple restore'}</span><span class="${recipe.makeable ? '' : 'missing'}">${recipe.makeable ? 'Make now' : `Missing ${recipe.missing.map(missing => `${missing.quantity} × ${missing.label || ingredientById[missing.id]?.name || missing.id}`).join(', ')}`}</span></div></button></article>`).join('');
+}
+function render() { renderIngredients(); renderRecipes(); }
+function toggleFavorite(id) { favorites.has(id) ? favorites.delete(id) : favorites.add(id); saveFavorites(); renderRecipes(); }
+async function shareRecipe(id, name) {
+  const url = `${location.href.split('#')[0]}${formatRecipeShare(id)}`;
+  try { if (navigator.share) await navigator.share({ title: `${name} · Hyrule Field Notes`, url }); else throw new Error('share unavailable'); }
+  catch (error) { if (error.name === 'AbortError') return; await navigator.clipboard?.writeText(url); $('#share-status').textContent = 'Link copied to clipboard.'; }
+}
+function openRecipe(id) {
+  const recipe = recipes.find(item => item.id === id); if (!recipe) return;
+  const match = filterAndSortRecipes([recipe], inventory, { catalog: ingredients })[0];
+  $('#dialog-content').innerHTML = `<div class="dialog-inner"><p class="eyebrow">${escapeHtml(recipe.category.toUpperCase())} · RECIPE CARD</p><div class="dialog-title"><img class="detail-image" src="${imageFor(ingredientById[recipe.ingredients.find(item => item.id)?.id])}" alt="" onerror="this.src='${imageFor()}'"><div><h2>${escapeHtml(recipe.name)}</h2><button class="favorite-button" type="button" data-dialog-favorite="${recipe.id}" aria-label="${favorites.has(recipe.id) ? 'Remove' : 'Save'} ${escapeHtml(recipe.name)} ${favorites.has(recipe.id) ? 'from' : 'to'} favorites" aria-pressed="${favorites.has(recipe.id)}">${favorites.has(recipe.id) ? '★ Saved' : '☆ Save'}</button><button class="share-button" type="button" data-share="${recipe.id}">Share recipe</button><p id="share-status" class="status" aria-live="polite"></p></div></div><p class="ingredients-line">${recipe.ingredients.map(requirementLine).map(escapeHtml).join(' · ')}</p><div class="detail-grid"><div class="detail"><strong>${recipe.hearts || '—'}</strong><small>hearts restored</small></div><div class="detail"><strong>${recipe.stamina || '—'}</strong><small>stamina</small></div><div class="detail"><strong>${recipe.tempHearts || '—'}</strong><small>temporary hearts</small></div><div class="detail"><strong>${recipe.tempStamina || '—'}</strong><small>temporary stamina</small></div></div>${recipe.effect ? `<h3>✦ ${escapeHtml(recipe.effect.name)}</h3><p>Level ${recipe.effect.level} · ${escapeHtml(recipe.effect.duration)}</p>` : ''}<h3>Ingredients</h3><ul class="detail-list">${recipe.ingredients.map(item => `<li>${escapeHtml(requirementLine(item))} ${match && match.makeable ? '✓' : `<span class="missing">(${(match?.missing.find(missing => (item.group ? missing.group === item.group : missing.id === item.id))?.quantity || 0)} missing)</span>`}</li>`).join('')}</ul><p class="notes">${escapeHtml(recipe.notes || 'Experiment with ingredient groups to discover variations.')}</p></div>`;
+  $('#recipe-dialog').showModal();
+  history.replaceState(null, '', `${location.pathname}${location.search}${formatRecipeShare(id)}`);
+}
+$('#clear-inventory').onclick = () => { Object.keys(inventory).forEach(key => delete inventory[key]); saveInventory(); render(); };
+$('#ingredient-search').oninput = event => { state.ingredientSearch = event.target.value; renderIngredients(); };
+$('#ingredient-category').onchange = event => { state.ingredientCategory = event.target.value; renderIngredients(); };
+$('#recipe-search').oninput = event => { state.search = event.target.value; renderRecipes(); };
+$('#recipe-category').onchange = event => { state.category = event.target.value; renderRecipes(); };
+$('#effect-filter').onchange = event => { state.effect = event.target.value; renderRecipes(); };
+$('#sort-recipes').onchange = event => { state.sort = event.target.value; renderRecipes(); };
+$('#makeable-first').onchange = event => { state.makeableFirst = event.target.checked; renderRecipes(); };
+$('#favorites-only').onchange = event => { state.favoritesOnly = event.target.checked; renderRecipes(); };
+$('#close-dialog').onclick = () => { $('#recipe-dialog').close(); history.replaceState(null, '', location.pathname + location.search); };
+$('#recipe-dialog').onclick = event => { if (event.target === event.currentTarget) $('#close-dialog').click(); };
+$('#ingredient-list').onclick = event => { const row = event.target.closest('.ingredient'); if (!row) return; const id = row.dataset.id; const delta = event.target.closest('[data-action]')?.dataset.action === 'minus' ? -1 : 1; inventory[id] = Math.max(0, (inventory[id] || 0) + delta); if (!inventory[id]) delete inventory[id]; saveInventory(); render(); };
+$('#recipe-grid').onclick = event => { const favorite = event.target.closest('[data-favorite]'); if (favorite) { toggleFavorite(favorite.dataset.favorite); return; } const opener = event.target.closest('[data-open-recipe]'); if (opener) openRecipe(opener.dataset.openRecipe); };
+$('#dialog-content').onclick = event => { const favorite = event.target.closest('[data-dialog-favorite]'); if (favorite) { toggleFavorite(favorite.dataset.dialogFavorite); openRecipe(favorite.dataset.dialogFavorite); } const share = event.target.closest('[data-share]'); if (share) shareRecipe(share.dataset.share, recipes.find(recipe => recipe.id === share.dataset.share).name); };
+window.addEventListener('hashchange', () => { const id = parseRecipeShare(location.href); if (id) openRecipe(id); });
+fillOptions();
+const catalogValidation = validateRecipes(recipes, ingredients); if (!catalogValidation.valid) console.error(catalogValidation.reason);
+render();
+const initialRecipe = parseRecipeShare(location.href); if (initialRecipe) openRecipe(initialRecipe);
