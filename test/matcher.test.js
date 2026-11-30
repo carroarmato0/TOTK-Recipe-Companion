@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes, validateImageAssets } from '../src/matcher.js';
 import { formatRecipeShare, parseRecipeShare } from '../src/share.js';
+import { normalizeThemePreference, nextThemePreference, resolveTheme, THEME_STORAGE_KEY } from '../src/theme.js';
 import { ingredients } from '../data/ingredients.js';
 import { recipes as catalogRecipes } from '../data/recipes.js';
 
@@ -48,6 +49,16 @@ test('formats and parses shareable recipe links', () => {
   assert.equal(formatRecipeShare('mushroom-skewer'), '#recipe=mushroom-skewer');
   assert.equal(parseRecipeShare('https://example.test/#recipe=mushroom-skewer'), 'mushroom-skewer');
   assert.equal(parseRecipeShare('https://example.test/'), null);
+});
+
+test('supports system, light, and dark theme preferences', () => {
+  assert.equal(THEME_STORAGE_KEY, 'totk-theme');
+  assert.equal(normalizeThemePreference('unknown'), 'system');
+  assert.equal(resolveTheme('system', true), 'dark');
+  assert.equal(resolveTheme('system', false), 'light');
+  assert.equal(nextThemePreference('system'), 'light');
+  assert.equal(nextThemePreference('light'), 'dark');
+  assert.equal(nextThemePreference('dark'), 'system');
 });
 
 test('validates shipped catalog references and recipe ids', () => {

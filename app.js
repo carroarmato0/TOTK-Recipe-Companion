@@ -2,6 +2,7 @@ import { ingredients } from './data/ingredients.js';
 import { recipes } from './data/recipes.js';
 import { filterAndSortRecipes, validateRecipes } from './src/matcher.js';
 import { formatRecipeShare, parseRecipeShare } from './src/share.js';
+import { normalizeThemePreference, nextThemePreference, resolveTheme, THEME_STORAGE_KEY } from './src/theme.js';
 
 const $ = selector => document.querySelector(selector);
 const readStore = key => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } };
@@ -9,6 +10,16 @@ const inventory = readStore('totk-inventory');
 const favorites = new Set(JSON.parse(localStorage.getItem('totk-favorites') || '[]'));
 const ingredientById = Object.fromEntries(ingredients.map(item => [item.id, item]));
 const state = { category:'All', effect:'All', search:'', sort:'name', makeableFirst:true, favoritesOnly:false, ingredientSearch:'', ingredientCategory:'All' };
+let themePreference = normalizeThemePreference(localStorage.getItem(THEME_STORAGE_KEY));
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+const themeLabel = preference => preference === 'system' ? 'System theme' : `${preference[0].toUpperCase()}${preference.slice(1)} theme`;
+function applyTheme() {
+  const resolved = resolveTheme(themePreference, systemTheme.matches);
+  document.documentElement.dataset.theme = resolved;
+  $('#theme-label').textContent = themeLabel(themePreference);
+  $('#theme-toggle').setAttribute('aria-label', `Color theme: ${themeLabel(themePreference)}. Activate to change.`);
+  $('#theme-toggle').title = `Color theme: ${themeLabel(themePreference)}`;
+}
 const escapeHtml = value => String(value).replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
 const saveInventory = () => localStorage.setItem('totk-inventory', JSON.stringify(inventory));
 const saveFavorites = () => localStorage.setItem('totk-favorites', JSON.stringify([...favorites]));
@@ -50,6 +61,10 @@ function openRecipe(id) {
   $('#recipe-dialog').showModal();
   history.replaceState(null, '', `${location.pathname}${location.search}${formatRecipeShare(id)}`);
 }
+$('#theme-toggle').onclick = () => { themePreference = nextThemePreference(themePreference); localStorage.setItem(THEME_STORAGE_KEY, themePreference); applyTheme(); };
+const updateSystemTheme = () => { if (themePreference === 'system') applyTheme(); };
+if (systemTheme.addEventListener) systemTheme.addEventListener('change', updateSystemTheme);
+else systemTheme.addListener(updateSystemTheme);
 $('#clear-inventory').onclick = () => { Object.keys(inventory).forEach(key => delete inventory[key]); saveInventory(); render(); };
 $('#ingredient-search').oninput = event => { state.ingredientSearch = event.target.value; renderIngredients(); };
 $('#ingredient-category').onchange = event => { state.ingredientCategory = event.target.value; renderIngredients(); };
@@ -66,6 +81,7 @@ $('#recipe-grid').onclick = event => { const favorite = event.target.closest('[d
 $('#dialog-content').onclick = event => { const favorite = event.target.closest('[data-dialog-favorite]'); if (favorite) { toggleFavorite(favorite.dataset.dialogFavorite); openRecipe(favorite.dataset.dialogFavorite); } const share = event.target.closest('[data-share]'); if (share) shareRecipe(share.dataset.share, recipes.find(recipe => recipe.id === share.dataset.share).name); };
 window.addEventListener('hashchange', () => { const id = parseRecipeShare(location.href); if (id) openRecipe(id); });
 fillOptions();
+applyTheme();
 const catalogValidation = validateRecipes(recipes, ingredients); if (!catalogValidation.valid) console.error(catalogValidation.reason);
 render();
 const initialRecipe = parseRecipeShare(location.href); if (initialRecipe) openRecipe(initialRecipe);
