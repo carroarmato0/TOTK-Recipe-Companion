@@ -18,9 +18,8 @@ Open <http://localhost:4173>. The site is static and needs no install step or bu
 - Ingredient inventory persisted in `localStorage`, with exact ingredients and group requirements such as **Any mushroom**, **Any fruit**, and **Any monster part**.
 - Favorites persisted locally, with a Favorites only filter and accessible native buttons.
 - Share links use `#recipe=<id>` and open the recipe detail dialog. If Web Share is unavailable, the link is copied when clipboard access is available.
-- Image fields are rendered with safe inline emoji/data-URI placeholders and an `onerror` fallback. No Nintendo assets are scraped or bundled.
-
-The catalog is a curated, meaningful starter set of common recipes and ingredients, not exhaustive coverage of TOTK cooking.
+- Image fields use high-resolution community-wiki recipe result imagery with safe fallbacks. No Nintendo assets are scraped, bundled, or presented as officially licensed.
+- The catalog contains all **228 numbered recipe-book entries**, including cooking-pot meals, baked/roasted/toasted dishes, frozen dishes, the hot-spring egg, and elixirs.
 
 ## Data and images
 

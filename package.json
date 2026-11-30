@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {"test": "node --test", "lint": "node --check app.js && node --check src/matcher.js && node --check data/ingredients.js && node --check data/recipes.js", "build": "node -e \"console.log('Static build: no bundling required')\""}
+  "scripts":{"test":"node --test","lint":"node --check app.js && node --check src/matcher.js && node --check data/ingredients.js && node --check data/recipes.js","build":"node -e \"console.log('Static build: no bundling required')\"","import:data":"node tools/import-zeldacentral.mjs"}
 }

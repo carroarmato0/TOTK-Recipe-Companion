@@ -1,0 +1,97 @@
+import { writeFile } from 'node:fs/promises';
+
+const source = 'https://zeldacentral.com/games/tears-of-the-kingdom/recipes/';
+const html = await fetch(source, { headers: { 'User-Agent': 'TOTK-Recipe-Companion/1.0' } }).then(response => {
+  if (!response.ok) throw new Error(`Source returned ${response.status}`);
+  return response.text();
+});
+
+const tables = [...html.matchAll(/<table.*?<\/table>/gis)].map(match => match[0]);
+const rows = tables.slice(2).flatMap(table => [...table.matchAll(/<tr.*?<\/tr>/gis)].slice(1).map(match => match[0]));
+const clean = value => value.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#8217;/g, '’').replace(/&#8211;/g, '–').replace(/&#x27;/g, "'").replace(/\s+/g, ' ').trim();
+const cells = row => [...row.matchAll(/<t[dh].*?<\/t[dh]>/gis)].map(match => match[0]);
+const image = row => row.match(/<img[^>]+src=["']([^"']+)/i)?.[1] || null;
+const slug = value => value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const groupFor = value => {
+  const normalized = value.toLowerCase();
+  if (/^mushroom$|shroom/.test(normalized)) return 'mushroom';
+  if (/^meat$|^raw meat|^raw bird|^raw whole bird|^tier [123] meat/.test(normalized)) return normalized.startsWith('tier ') ? normalized.replaceAll(' ', '-') : 'meat';
+  if (/^fish$|bass|trout|carp|porgy|salmon|arowana|cave fish/.test(normalized)) return 'fish';
+  if (/^seafood$|crab|snail/.test(normalized)) return 'seafood';
+  if (/^fruit$|apple|berry|banana|melon|voltfruit|palm fruit/.test(normalized)) return 'fruit';
+  if (/^plant$|pepper|thistle|carrot|radish|pumpkin|tomato|stambulb/.test(normalized)) return 'plant';
+  if (/^nut$|acorn|tree nut/.test(normalized)) return 'nut';
+  if (/^enemy$|monster|beetle|butterfly|darner|frog|lizard|firefly|cricket|fairy/.test(normalized)) return 'monster-part';
+  if (/^ore$|salt/.test(normalized)) return 'ore';
+  return null;
+};
+const groupLabel = value => value.replaceAll('-', ' ').replace(/\b\w/g, character => character.toUpperCase());
+const specialGroups = new Map();
+const exactNames = new Set();
+const parseTerm = raw => {
+  const term = raw.trim();
+  const alternatives = term.split(/\s+\/\s+|\s+or\s+/i).map(value => value.trim());
+  if (alternatives.length > 1) {
+    const group = `choice-${slug(alternatives.join('-'))}`;
+    specialGroups.set(group, alternatives);
+    alternatives.forEach(value => exactNames.add(value));
+    return { group, label: alternatives.join(' or '), qty: 1 };
+  }
+  const generic = groupFor(term);
+  if (generic && ['mushroom', 'meat', 'fish', 'seafood', 'fruit', 'plant', 'nut', 'enemy', 'ore'].includes(term.toLowerCase())) {
+    return { group: generic, label: `Any ${groupLabel(generic)}`, qty: 1 };
+  }
+  exactNames.add(term);
+  return { id: slug(term), qty: 1 };
+};
+const parseIngredients = value => {
+  const requirements = [];
+  for (const term of value.split(' + ')) {
+    const requirement = parseTerm(term);
+    const existing = requirements.find(item => item.id === requirement.id && item.group === requirement.group);
+    if (existing) existing.qty += 1;
+    else requirements.push(requirement);
+  }
+  return requirements;
+};
+const parsed = rows.map(row => {
+  const values = cells(row);
+  const text = values.map(clean);
+  const number = Number(text[2]);
+  const effectText = text[4] === '—' ? null : text[4];
+  const effectMatch = effectText?.match(/^(.*?)(?: \(Lv (\d+)\))?$/);
+  return {
+    number,
+    id: `recipe-${String(number).padStart(3, '0')}-${slug(text[1])}`,
+    name: text[1],
+    category: number >= 215 ? 'Elixir' : 'Food',
+    resultImage: image(row),
+    ingredients: parseIngredients(text[3]),
+    hearts: text[5] === '—' ? 0 : Number(text[5]),
+    sellPrice: text[6] === '—' ? null : Number(text[6]),
+    effect: effectMatch ? { name: effectMatch[1], ...(effectMatch[2] ? { level: Number(effectMatch[2]) } : {}) } : null,
+    notes: `Recipe book entry ${String(number).padStart(3, '0')}. Source: Zelda Central recipe table.`
+  };
+}).sort((a, b) => a.number - b.number);
+if (parsed.length !== 228 || parsed.some((recipe, index) => recipe.number !== index + 1)) throw new Error(`Expected recipe numbers 1-228, got ${parsed.length}`);
+
+const allExact = [...exactNames].sort((a, b) => a.localeCompare(b));
+const ingredients = allExact.map(name => {
+  const groups = new Set();
+  const broad = groupFor(name);
+  if (broad) groups.add(broad);
+  if (/^raw meat$/i.test(name)) groups.add('tier-1-meat');
+  if (/^raw prime meat$/i.test(name)) groups.add('tier-2-meat');
+  if (/^raw gourmet meat$/i.test(name)) groups.add('tier-3-meat');
+  for (const [group, alternatives] of specialGroups) if (alternatives.includes(name)) groups.add(group);
+  const category = broad === 'monster-part' ? 'Critters & Monster Parts' : broad ? groupLabel(broad) : 'Ingredients';
+  return { id: slug(name), name, category, emoji: '✦', ...(groups.size ? { groups: [...groups] } : {}) };
+});
+for (const [group, alternatives] of specialGroups) {
+  if (!ingredients.some(item => item.groups?.includes(group))) throw new Error(`Unresolved group ${group}`);
+  if (alternatives.length < 2) throw new Error(`Invalid alternatives for ${group}`);
+}
+const js = value => JSON.stringify(value, null, 2).replace(/"([a-zA-Z_$][\w$]*)":/g, '$1:');
+await writeFile('data/ingredients.js', `export const ingredients = ${js(ingredients)};\n`);
+await writeFile('data/recipes.js', `export const recipes = ${js(parsed)};\n`);
+console.log(`Imported ${parsed.length} recipes and ${ingredients.length} exact ingredients from ${source}`);
