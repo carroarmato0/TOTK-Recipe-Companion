@@ -53,3 +53,12 @@ export function validateRecipes(recipes, catalog) {
   }
   return { valid: true };
 }
+
+export function validateImageAssets(ingredients, recipes) {
+  const isValidImage = value => !value || value.startsWith('data:image/') || (typeof value === 'string' && value.startsWith('https://'));
+  const invalidIngredient = ingredients.find(item => !isValidImage(item.image));
+  if (invalidIngredient) return { valid: false, reason: `Invalid image URL for ${invalidIngredient.id}` };
+  const invalidRecipe = recipes.find(recipe => !isValidImage(recipe.resultImage));
+  if (invalidRecipe) return { valid: false, reason: `Invalid result image URL for ${invalidRecipe.id}` };
+  return { valid: true };
+}

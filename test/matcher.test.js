@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes } from '../src/matcher.js';
+import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes, validateImageAssets } from '../src/matcher.js';
 import { formatRecipeShare, parseRecipeShare } from '../src/share.js';
 import { ingredients } from '../data/ingredients.js';
 import { recipes as catalogRecipes } from '../data/recipes.js';
@@ -53,6 +53,11 @@ test('formats and parses shareable recipe links', () => {
 test('validates shipped catalog references and recipe ids', () => {
   assert.equal(validateCatalog(ingredients).valid, true);
   assert.equal(validateRecipes(catalogRecipes, ingredients).valid, true);
+});
+
+test('validates HTTPS asset URLs and claimed recipe result images', () => {
+  const validation = validateImageAssets(ingredients, catalogRecipes);
+  assert.equal(validation.valid, true, validation.reason);
 });
 
 test('rejects duplicate recipe ids and unresolved ingredients', () => {
