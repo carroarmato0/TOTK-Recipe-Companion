@@ -55,6 +55,10 @@ test('validates shipped catalog references and recipe ids', () => {
   assert.equal(validateRecipes(catalogRecipes, ingredients).valid, true);
 });
 
+test('ships a pictogram or image for every ingredient', () => {
+  assert.equal(ingredients.every(item => item.image || (item.emoji && item.emoji !== '✦')), true);
+});
+
 test('ships the complete 228-entry recipe book in recipe-number order', () => {
   assert.equal(catalogRecipes.length, 228);
   assert.deepEqual(catalogRecipes.map(recipe => recipe.number), Array.from({ length: 228 }, (_, index) => index + 1));

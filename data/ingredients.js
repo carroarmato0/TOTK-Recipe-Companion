@@ -6,7 +6,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "nut"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/f/fe/TotK_Acorn_Icon.png"
   },
   {
     id: "ancient-arowana",
@@ -15,7 +16,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/a6/TotK_Ancient_Arowana_Icon.png"
   },
   {
     id: "apple",
@@ -26,19 +28,21 @@ export const ingredients = [
       "fruit",
       "choice-apple-golden-apple",
       "choice-apple-wildberry"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/8/89/TotK_Apple_Icon.png"
   },
   {
     id: "armoranth",
     name: "Armoranth",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/1/1c/TotK_Armoranth_Icon.png"
   },
   {
     id: "bass",
     name: "Bass",
     category: "Fish",
-    emoji: "✦",
+    emoji: "🐟",
     groups: [
       "fish"
     ]
@@ -50,19 +54,22 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/6/69/TotK_Big_Hearty_Radish_Icon.png"
   },
   {
     id: "big-hearty-truffle",
     name: "Big Hearty Truffle",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/4/47/TotK_Big_Hearty_Truffle_Icon.png"
   },
   {
     id: "bird-egg",
     name: "Bird Egg",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/c/c2/TotK_Bird_Egg_Icon.png"
   },
   {
     id: "bladed-rhino-beetle",
@@ -71,13 +78,14 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/8/8e/TotK_Bladed_Rhino_Beetle_Icon.png"
   },
   {
     id: "bright-eyed-crab",
     name: "Bright-Eyed Crab",
     category: "Seafood",
-    emoji: "✦",
+    emoji: "🦀",
     groups: [
       "seafood"
     ]
@@ -86,13 +94,15 @@ export const ingredients = [
     id: "brightcap",
     name: "Brightcap",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/e/e6/TotK_Brightcap_Icon.png"
   },
   {
     id: "cane-sugar",
     name: "Cane Sugar",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/9/92/TotK_Cane_Sugar_Icon.png"
   },
   {
     id: "carp",
@@ -101,7 +111,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/56/TotK_Mighty_Carp_Icon.png"
   },
   {
     id: "carrot",
@@ -111,7 +122,8 @@ export const ingredients = [
     groups: [
       "plant",
       "choice-pumpkin-carrot"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/f/f6/TotK_Swift_Carrot_Icon.png"
   },
   {
     id: "chickaloo-tree-nut",
@@ -120,7 +132,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "nut"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/3/35/TotK_Chickaloo_Tree_Nut_Icon.png"
   },
   {
     id: "chillshroom",
@@ -129,7 +142,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/9/90/TotK_Chillshroom_Icon.png"
   },
   {
     id: "cold-darner",
@@ -139,19 +153,21 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-winterwing-butterfly-cold-darner"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/56/TotK_Cold_Darner_Icon.png"
   },
   {
     id: "courser-bee-honey",
     name: "Courser Bee Honey",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/2/25/TotK_Courser_Bee_Honey_Icon.png"
   },
   {
     id: "crab",
     name: "Crab",
     category: "Seafood",
-    emoji: "✦",
+    emoji: "🦀",
     groups: [
       "seafood"
     ]
@@ -160,7 +176,8 @@ export const ingredients = [
     id: "dark-clump",
     name: "Dark Clump",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/9/92/TotK_Dark_Clump_Icon.png"
   },
   {
     id: "deep-firefly",
@@ -169,13 +186,14 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/4/48/TotK_Deep_Firefly_Icon.png"
   },
   {
     id: "dessert-fruit",
     name: "Dessert Fruit",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "🍓"
   },
   {
     id: "electric-darner",
@@ -185,7 +203,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-thunderwing-butterfly-electric-darner"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/dd/TotK_Electric_Darner_Icon.png"
   },
   {
     id: "endura-carrot",
@@ -194,7 +213,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/f/f9/TotK_Endura_Carrot_Icon.png"
   },
   {
     id: "endura-shroom",
@@ -203,7 +223,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/0/0b/TotK_Endura_Shroom_Icon.png"
   },
   {
     id: "energetic-rhino-beetle",
@@ -213,7 +234,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-energetic-rhino-beetle-restless-cricket"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/c/c3/TotK_Energetic_Rhino_Beetle_Icon.png"
   },
   {
     id: "fairy",
@@ -222,7 +244,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/dc/TotK_Fairy_Icon.png"
   },
   {
     id: "fireproof-lizard",
@@ -232,13 +255,14 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-smotherwing-butterfly-fireproof-lizard"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/1/15/TotK_Fireproof_Lizard_Icon.png"
   },
   {
     id: "fish",
     name: "Fish",
     category: "Fish",
-    emoji: "✦",
+    emoji: "🐟",
     groups: [
       "fish",
       "choice-fish-mushroom-plant"
@@ -248,7 +272,8 @@ export const ingredients = [
     id: "fleet-lotus-seeds",
     name: "Fleet-Lotus Seeds",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/9/97/TotK_Fleet-Lotus_Seeds_Icon.png"
   },
   {
     id: "fortified-pumpkin",
@@ -257,13 +282,15 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/8/80/TotK_Fortified_Pumpkin_Icon.png"
   },
   {
     id: "fresh-milk",
     name: "Fresh Milk",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/c/c6/TotK_Fresh_Milk_Icon.png"
   },
   {
     id: "glowing-cave-fish",
@@ -272,13 +299,15 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/0/0b/TotK_Glowing_Cave_Fish_Icon.png"
   },
   {
     id: "goat-butter",
     name: "Goat Butter",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/0/0c/TotK_Goat_Butter_Icon.png"
   },
   {
     id: "golden-apple",
@@ -288,19 +317,22 @@ export const ingredients = [
     groups: [
       "fruit",
       "choice-apple-golden-apple"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/7/7a/TotK_Golden_Apple_Icon.png"
   },
   {
     id: "goron-spice",
     name: "Goron Spice",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/b/b6/TotK_Goron_Spice_Icon.png"
   },
   {
     id: "hateno-cheese",
     name: "Hateno Cheese",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/e/e7/TotK_Hateno_Cheese_Icon.png"
   },
   {
     id: "hearty-bass",
@@ -309,7 +341,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/9/9e/TotK_Hearty_Bass_Icon.png"
   },
   {
     id: "hearty-lizard",
@@ -318,7 +351,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/5f/TotK_Hearty_Lizard_Icon.png"
   },
   {
     id: "hearty-radish",
@@ -327,7 +361,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/f/ff/TotK_Hearty_Radish_Icon.png"
   },
   {
     id: "hearty-salmon",
@@ -336,13 +371,15 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/59/TotK_Hearty_Salmon_Icon.png"
   },
   {
     id: "hearty-truffle",
     name: "Hearty Truffle",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/7/72/TotK_Hearty_Truffle_Icon.png"
   },
   {
     id: "hightail-lizard",
@@ -352,7 +389,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-hot-footed-frog-hightail-lizard"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/b/bc/TotK_Hightail_Lizard_Icon.png"
   },
   {
     id: "hot-footed-frog",
@@ -362,7 +400,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-hot-footed-frog-hightail-lizard"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/d0/TotK_Hot-Footed_Frog_Icon.png"
   },
   {
     id: "hydromelon",
@@ -371,13 +410,15 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fruit"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/db/TotK_Hydromelon_Icon.png"
   },
   {
     id: "hylian-rice",
     name: "Hylian Rice",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/4/40/TotK_Hylian_Rice_Icon.png"
   },
   {
     id: "hylian-shroom",
@@ -386,7 +427,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/4/46/TotK_Hylian_Shroom_Icon.png"
   },
   {
     id: "hylian-tomato",
@@ -395,13 +437,14 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/5c/TotK_Hylian_Tomato_Icon.png"
   },
   {
     id: "invalid-recipe",
     name: "Invalid Recipe",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "⚠️"
   },
   {
     id: "ironshroom",
@@ -410,7 +453,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/f/f4/TotK_Ironshroom_Icon.png"
   },
   {
     id: "mighty-bananas",
@@ -419,7 +463,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fruit"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/0/01/TotK_Mighty_Bananas_Icon.png"
   },
   {
     id: "mighty-thistle",
@@ -428,7 +473,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/e/e6/TotK_Mighty_Thistle_Icon.png"
   },
   {
     id: "monster-extract",
@@ -437,13 +483,14 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/5c/TotK_Monster_Extract_Icon.png"
   },
   {
     id: "mushroom",
     name: "Mushroom",
     category: "Mushroom",
-    emoji: "✦",
+    emoji: "🍄",
     groups: [
       "mushroom",
       "choice-fish-mushroom-plant",
@@ -454,7 +501,8 @@ export const ingredients = [
     id: "oil-jar",
     name: "Oil Jar",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/6/60/TotK_Oil_Jar_Icon.png"
   },
   {
     id: "palm-fruit",
@@ -463,13 +511,14 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fruit"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/7/78/TotK_Palm_Fruit_Icon.png"
   },
   {
     id: "plant",
     name: "Plant",
     category: "Plant",
-    emoji: "✦",
+    emoji: "🌿",
     groups: [
       "plant",
       "choice-fish-mushroom-plant",
@@ -483,13 +532,14 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/4/44/TotK_Mighty_Porgy_Icon.png"
   },
   {
     id: "pumpkin",
     name: "Pumpkin",
     category: "Plant",
-    emoji: "✦",
+    emoji: "🌿",
     groups: [
       "plant",
       "choice-pumpkin-carrot"
@@ -499,7 +549,7 @@ export const ingredients = [
     id: "radish",
     name: "Radish",
     category: "Plant",
-    emoji: "✦",
+    emoji: "🌿",
     groups: [
       "plant"
     ]
@@ -511,7 +561,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "meat"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/c/c3/TotK_Raw_Bird_Drumstick_Icon.png"
   },
   {
     id: "raw-bird-thigh",
@@ -520,7 +571,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "meat"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/b/b5/TotK_Raw_Bird_Thigh_Icon.png"
   },
   {
     id: "raw-gourmet-meat",
@@ -529,7 +581,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "tier-3-meat"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/8/8f/TotK_Raw_Gourmet_Meat_Icon.png"
   },
   {
     id: "raw-meat",
@@ -539,7 +592,8 @@ export const ingredients = [
     groups: [
       "meat",
       "tier-1-meat"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/c/c0/TotK_Raw_Meat_Icon.png"
   },
   {
     id: "raw-prime-meat",
@@ -548,7 +602,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "tier-2-meat"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/a5/TotK_Raw_Prime_Meat_Icon.png"
   },
   {
     id: "raw-whole-bird",
@@ -557,7 +612,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "meat"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/7/78/TotK_Raw_Whole_Bird_Icon.png"
   },
   {
     id: "razorshroom",
@@ -566,7 +622,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/ad/TotK_Razorshroom_Icon.png"
   },
   {
     id: "restless-cricket",
@@ -576,7 +633,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-energetic-rhino-beetle-restless-cricket"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/3/38/TotK_Restless_Cricket_Icon.png"
   },
   {
     id: "rock-salt",
@@ -585,7 +643,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "ore"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/55/TotK_Rock_Salt_Icon.png"
   },
   {
     id: "rugged-rhino-beetle",
@@ -594,7 +653,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/b/b8/TotK_Rugged_Rhino_Beetle_Icon.png"
   },
   {
     id: "rushroom",
@@ -603,7 +663,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/0/02/TotK_Rushroom_Icon.png"
   },
   {
     id: "silent-shroom",
@@ -612,7 +673,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/a4/TotK_Silent_Shroom_Icon.png"
   },
   {
     id: "skyshroom",
@@ -621,7 +683,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/dc/TotK_Skyshroom_Icon.png"
   },
   {
     id: "smotherwing-butterfly",
@@ -631,7 +694,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-smotherwing-butterfly-fireproof-lizard"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/5f/TotK_Smotherwing_Butterfly_Icon.png"
   },
   {
     id: "sneaky-river-snail",
@@ -640,7 +704,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "seafood"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/3/37/TotK_Sneaky_River_Snail_Icon.png"
   },
   {
     id: "spicy-pepper",
@@ -649,7 +714,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/1/1a/TotK_Spicy_Pepper_Icon.png"
   },
   {
     id: "stambulb",
@@ -658,7 +724,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/b/b9/TotK_Stambulb_Icon.png"
   },
   {
     id: "stamella-shroom",
@@ -667,7 +734,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/d9/TotK_Stamella_Shroom_Icon.png"
   },
   {
     id: "sticky-frog",
@@ -677,7 +745,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-sticky-frog-sticky-lizard"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/d9/TotK_Sticky_Frog_Icon.png"
   },
   {
     id: "sticky-lizard",
@@ -687,7 +756,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-sticky-frog-sticky-lizard"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/9/99/TotK_Sticky_Lizard_Icon.png"
   },
   {
     id: "summerwing-butterfly",
@@ -697,7 +767,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-summerwing-butterfly-warm-darner"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/db/TotK_Summerwing_Butterfly_Icon.png"
   },
   {
     id: "sun-pumpkin",
@@ -706,7 +777,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/3/30/TotK_Sun_Pumpkin_Icon.png"
   },
   {
     id: "sunset-firefly",
@@ -715,7 +787,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/ad/TotK_Sunset_Firefly_Icon.png"
   },
   {
     id: "sunshroom",
@@ -724,7 +797,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/6/69/TotK_Sunshroom_Icon.png"
   },
   {
     id: "swift-carrot",
@@ -733,13 +807,15 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "plant"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/f/f6/TotK_Swift_Carrot_Icon.png"
   },
   {
     id: "tabantha-wheat",
     name: "Tabantha Wheat",
     category: "Ingredients",
-    emoji: "✦"
+    emoji: "✦",
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/e/e4/TotK_Tabantha_Wheat_Icon.png"
   },
   {
     id: "thunderwing-butterfly",
@@ -749,13 +825,14 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-thunderwing-butterfly-electric-darner"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/6/66/TotK_Thunderwing_Butterfly_Icon.png"
   },
   {
     id: "tier-1-meat",
     name: "Tier 1 Meat",
     category: "Tier 1 Meat",
-    emoji: "✦",
+    emoji: "🥩",
     groups: [
       "tier-1-meat"
     ]
@@ -764,7 +841,7 @@ export const ingredients = [
     id: "tier-2-meat",
     name: "Tier 2 Meat",
     category: "Tier 2 Meat",
-    emoji: "✦",
+    emoji: "🥩",
     groups: [
       "tier-2-meat"
     ]
@@ -773,7 +850,7 @@ export const ingredients = [
     id: "tier-3-meat",
     name: "Tier 3 Meat",
     category: "Tier 3 Meat",
-    emoji: "✦",
+    emoji: "🥩",
     groups: [
       "tier-3-meat"
     ]
@@ -785,7 +862,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "monster-part"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/b/b5/TotK_Tireless_Frog_Icon.png"
   },
   {
     id: "trout",
@@ -794,7 +872,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fish"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/d5/TotK_Sizzlefin_Trout_Icon.png"
   },
   {
     id: "voltfruit",
@@ -803,7 +882,8 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "fruit"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/a0/TotK_Voltfruit_Icon.png"
   },
   {
     id: "warm-darner",
@@ -813,7 +893,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-summerwing-butterfly-warm-darner"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/5e/TotK_Warm_Darner_Icon.png"
   },
   {
     id: "wildberry",
@@ -823,7 +904,8 @@ export const ingredients = [
     groups: [
       "fruit",
       "choice-apple-wildberry"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/3/3b/TotK_Wildberry_Icon.png"
   },
   {
     id: "winterwing-butterfly",
@@ -833,7 +915,8 @@ export const ingredients = [
     groups: [
       "monster-part",
       "choice-winterwing-butterfly-cold-darner"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/7/75/TotK_Winterwing_Butterfly_Icon.png"
   },
   {
     id: "zapshroom",
@@ -842,6 +925,7 @@ export const ingredients = [
     emoji: "✦",
     groups: [
       "mushroom"
-    ]
+    ],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/e/ee/TotK_Zapshroom_Icon.png"
   }
 ];
