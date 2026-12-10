@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes, validateImageAssets } from '../src/matcher.js';
 import { formatRecipeShare, parseRecipeShare } from '../src/share.js';
 import { normalizeThemePreference, nextThemePreference, resolveTheme, THEME_STORAGE_KEY } from '../src/theme.js';
@@ -94,4 +95,17 @@ test('rejects duplicate recipe ids and unresolved ingredients', () => {
   const catalog = [{id:'apple', name:'Apple'}];
   assert.equal(validateRecipes([{id:'a', ingredients:[{id:'missing', qty:1}]}], catalog).valid, false);
   assert.equal(validateRecipes([{id:'a', ingredients:[]}, {id:'a', ingredients:[]}], catalog).valid, false);
+});
+
+test('uses touch-friendly mobile controls and single-column phone flow', () => {
+  const styles = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(styles, /@media\(max-width:760px\).*?\.ingredient-list\{max-height:none;overflow:visible/s);
+  assert.match(styles, /@media\(max-width:760px\).*?\.recipe-grid\{grid-template-columns:1fr/s);
+  assert.match(styles, /\.qty-control button\{width:36px;height:36px(?:;|\})/);
+  assert.match(styles, /\.qty-control \.qty\{width:52px;min-width:52px;height:36px/);
+});
+
+test('keeps recipe details usable on small screens', () => {
+  const styles = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(styles, /@media\(max-width:760px\).*?\.recipe-dialog\{width:100%;max-width:none;max-height:92vh/s);
 });
