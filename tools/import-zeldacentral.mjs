@@ -92,7 +92,29 @@ const supplementalIngredients = [
   { id: 'fire-fruit', name: 'Fire Fruit', category: 'Fruit', emoji: '🔥', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/2/2d/TotK_Fire_Fruit_Icon.png' },
   { id: 'shock-fruit', name: 'Shock Fruit', category: 'Fruit', emoji: '⚡', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/5/59/TotK_Shock_Fruit_Icon.png' },
   { id: 'dazzlefruit', name: 'Dazzlefruit', category: 'Fruit', emoji: '✨', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/a/af/TotK_Dazzlefruit_Icon.png' },
-  { id: 'splash-fruit', name: 'Splash Fruit', category: 'Fruit', emoji: '💧', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/6/61/TotK_Splash_Fruit_Icon.png' }
+  { id: 'splash-fruit', name: 'Splash Fruit', category: 'Fruit', emoji: '💧', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/6/61/TotK_Splash_Fruit_Icon.png' },
+  { id: 'sundelion', name: 'Sundelion', category: 'Plant', emoji: '☀️', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/sundelion.webp' },
+  { id: 'hyrule-herb', name: 'Hyrule Herb', category: 'Plant', emoji: '🌿', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/hyrule-herb.webp' },
+  { id: 'silent-princess', name: 'Silent Princess', category: 'Plant', emoji: '🌼', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/silent-princess.webp' },
+  { id: 'cool-safflina', name: 'Cool Safflina', category: 'Plant', emoji: '❄️', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/cool-safflina.webp' },
+  { id: 'warm-safflina', name: 'Warm Safflina', category: 'Plant', emoji: '🔥', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/warm-safflina.webp' },
+  { id: 'blue-nightshade', name: 'Blue Nightshade', category: 'Plant', emoji: '🌙', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/blue-nightshade.webp' },
+  { id: 'electric-safflina', name: 'Electric Safflina', category: 'Plant', emoji: '⚡', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/electric-safflina.webp' },
+  { id: 'swift-violet', name: 'Swift Violet', category: 'Plant', emoji: '💜', groups: ['plant'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/swift-violet.webp' },
+  { id: 'hyrule-bass', name: 'Hyrule Bass', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/hyrule-bass.webp' },
+  { id: 'staminoka-bass', name: 'Staminoka Bass', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/staminoka-bass.webp' },
+  { id: 'chillfin-trout', name: 'Chillfin Trout', category: 'Fish', emoji: '❄️', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/chillfin-trout.webp' },
+  { id: 'sizzlefin-trout', name: 'Sizzlefin Trout', category: 'Fish', emoji: '🔥', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/sizzlefin-trout.webp' },
+  { id: 'voltfin-trout', name: 'Voltfin Trout', category: 'Fish', emoji: '⚡', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/voltfin-trout.webp' },
+  { id: 'stealthfin-trout', name: 'Stealthfin Trout', category: 'Fish', emoji: '🌙', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/stealthfin-trout.webp' },
+  { id: 'mighty-carp', name: 'Mighty Carp', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/mighty-carp.webp' },
+  { id: 'armored-carp', name: 'Armored Carp', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/armored-carp.webp' },
+  { id: 'sanke-carp', name: 'Sanke Carp', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/sanke-carp.webp' },
+  { id: 'mighty-porgy', name: 'Mighty Porgy', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/mighty-porgy.webp' },
+  { id: 'armored-porgy', name: 'Armored Porgy', category: 'Fish', emoji: '🐟', groups: ['fish'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/armored-porgy.webp' },
+  { id: 'razorclaw-crab', name: 'Razorclaw Crab', category: 'Seafood', emoji: '🦀', groups: ['seafood'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/razorclaw-crab.webp' },
+  { id: 'ironshell-crab', name: 'Ironshell Crab', category: 'Seafood', emoji: '🦀', groups: ['seafood'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/ironshell-crab.webp' },
+  { id: 'star-fragment', name: 'Star Fragment', category: 'Ingredients', emoji: '⭐', image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/star-fragment.webp' }
 ];
 const completeIngredients = [...supplementalIngredients, ...ingredients];
 for (const [group, alternatives] of specialGroups) {

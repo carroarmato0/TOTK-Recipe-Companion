@@ -71,6 +71,11 @@ test('includes elemental fruit inventory items', () => {
   ['Ice Fruit', 'Fire Fruit', 'Shock Fruit', 'Dazzlefruit', 'Splash Fruit'].forEach(name => assert.equal(names.has(name), true, `${name} is missing`));
 });
 
+test('includes the complete cooking-material additions from the materials index', () => {
+  const names = new Set(ingredients.map(item => item.name));
+  ['Hyrule Herb', 'Silent Princess', 'Cool Safflina', 'Warm Safflina', 'Blue Nightshade', 'Electric Safflina', 'Swift Violet', 'Sundelion', 'Hyrule Bass', 'Staminoka Bass', 'Chillfin Trout', 'Sizzlefin Trout', 'Voltfin Trout', 'Stealthfin Trout', 'Mighty Carp', 'Armored Carp', 'Sanke Carp', 'Mighty Porgy', 'Armored Porgy', 'Razorclaw Crab', 'Ironshell Crab', 'Star Fragment'].forEach(name => assert.equal(names.has(name), true, `${name} is missing`));
+});
+
 test('ships a pictogram or image for every ingredient', () => {
   assert.equal(ingredients.every(item => item.image || (item.emoji && item.emoji !== '✦')), true);
 });

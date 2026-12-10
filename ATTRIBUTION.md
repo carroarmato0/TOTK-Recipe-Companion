@@ -9,6 +9,7 @@ Ingredient and recipe names are used for identification and compatibility with t
 The complete 228-entry recipe table, including recipe numbers, names, ingredient labels, effects, hearts, sell prices, and result image URLs, was imported from:
 
 - [Zelda Central — Recipes: All Cooking Recipes & Effects](https://zeldacentral.com/games/tears-of-the-kingdom/recipes/)
+- [Zelda Central — Materials](https://zeldacentral.com/games/tears-of-the-kingdom/materials/) for the complete cooking-material inventory
 - [Zelda Wiki — Tears of the Kingdom item pages](https://zeldawiki.wiki/wiki/Apple) for ingredient pictograms
 - Retrieval date: 2026-11-30 (CET)
 - Import script: [`tools/import-zeldacentral.mjs`](tools/import-zeldacentral.mjs)
