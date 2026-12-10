@@ -142,6 +142,12 @@ test('offers a non-destructive cook confirmation flow', () => {
   assert.match(app, /saveInventory\(\);[\s\S]*render\(\);/);
 });
 
+test('marks a recipe discovered after a confirmed cook', () => {
+  const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /discovered\.add\(recipe\.id\)/);
+  assert.match(app, /saveDiscovered\(\)/);
+});
+
 test('persists discovered recipes and exposes an undiscovered filter', () => {
   const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
