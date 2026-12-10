@@ -109,3 +109,9 @@ test('keeps recipe details usable on small screens', () => {
   const styles = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.match(styles, /@media\(max-width:760px\).*?\.recipe-dialog\{width:100%;max-width:none;max-height:92vh/s);
 });
+
+test('uses the 4K viewport instead of reverting to the desktop content cap', () => {
+  const styles = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(styles, /@media\(min-width:1600px\).*?width:min\(calc\(100% - 96px\),3400px\)/s);
+  assert.match(styles, /@media\(min-width:1600px\).*?max-width:3400px/s);
+});
