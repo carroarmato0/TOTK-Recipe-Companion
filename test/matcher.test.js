@@ -137,6 +137,12 @@ test('offers a non-destructive cook confirmation flow', () => {
   assert.match(app, /saveInventory\(\);[\s\S]*render\(\);/);
 });
 
+test('clears zero quantity inputs when focused for direct entry', () => {
+  const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /onfocusin = event => .*value === '0'.*value = ''/);
+  assert.match(app, /onfocusout = event => .*value === ''.*value = '0'/);
+});
+
 test('uses the 4K viewport instead of reverting to the desktop content cap', () => {
   const styles = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.match(styles, /@media\(min-width:1600px\).*?width:min\(calc\(100% - 96px\),3400px\)/s);
