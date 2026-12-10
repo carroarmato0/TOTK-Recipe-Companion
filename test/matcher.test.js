@@ -21,6 +21,11 @@ test('filters by category/effect/search and prioritizes makeable', () => {
   const result = filterAndSortRecipes(recipes, {'hylian-shroom':3}, {category:'Food', effect:'Cold Resistance', search:'spicy', makeableFirst:true});
   assert.equal(result.length, 1); assert.equal(result[0].id, 'spicy');
 });
+test('filters recipes to undiscovered entries when requested', () => {
+  const result = filterAndSortRecipes(recipes, {}, { discoveredOnly: true, discovered: new Set(['spicy']) });
+  assert.deepEqual(result.map(recipe => recipe.id), ['skewer']);
+});
+
 test('validates catalog shape and unique ingredient ids', () => {
   assert.equal(validateCatalog([{id:'a',name:'A',category:'Food',ingredients:[]}]).valid, true);
   assert.equal(validateCatalog([{id:'a',name:'A'}, {id:'a',name:'B'}]).valid, false);
@@ -135,6 +140,15 @@ test('offers a non-destructive cook confirmation flow', () => {
   assert.match(app, /data-cook-confirm/);
   assert.match(app, /data-cook-choice/);
   assert.match(app, /saveInventory\(\);[\s\S]*render\(\);/);
+});
+
+test('persists discovered recipes and exposes an undiscovered filter', () => {
+  const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(app, /totk-discovered/);
+  assert.match(app, /toggleDiscovered/);
+  assert.match(app, /discoveredOnly/);
+  assert.match(html, /id="discovered-only"/);
 });
 
 test('clears zero quantity inputs when focused for direct entry', () => {

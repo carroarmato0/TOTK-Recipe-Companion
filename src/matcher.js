@@ -52,12 +52,13 @@ export function resolveRecipeConsumption(recipe, inventory = {}, catalog = [], o
   return { valid: true, selections, inventory: remaining };
 }
 export function filterAndSortRecipes(recipes, inventory, options = {}) {
-  const { category = 'All', effect = 'All', search = '', sort = 'name', makeableFirst = false, favoritesOnly = false, favorites = new Set() } = options;
+  const { category = 'All', effect = 'All', search = '', sort = 'name', makeableFirst = false, favoritesOnly = false, favorites = new Set(), discoveredOnly = false, discovered = new Set() } = options;
   const needle = search.trim().toLowerCase();
   return recipes.map(recipe => getRecipeMatch(recipe, inventory, options.catalog || [])).filter(recipe =>
     (category === 'All' || recipe.category === category) &&
     (effect === 'All' || recipe.effect?.name === effect) &&
     (!favoritesOnly || favorites.has(recipe.id)) &&
+    (!discoveredOnly || !discovered.has(recipe.id)) &&
     (!needle || `${recipe.name} ${recipe.category} ${recipe.effect?.name || ''}`.toLowerCase().includes(needle))
   ).sort((a,b) => {
     if (makeableFirst && a.makeable !== b.makeable) return a.makeable ? -1 : 1;
