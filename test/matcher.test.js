@@ -82,6 +82,12 @@ test('includes the complete cooking-material additions from the materials index'
   ['Hyrule Herb', 'Silent Princess', 'Cool Safflina', 'Warm Safflina', 'Blue Nightshade', 'Electric Safflina', 'Swift Violet', 'Sundelion', 'Hyrule Bass', 'Staminoka Bass', 'Chillfin Trout', 'Sizzlefin Trout', 'Voltfin Trout', 'Stealthfin Trout', 'Mighty Carp', 'Armored Carp', 'Sanke Carp', 'Mighty Porgy', 'Armored Porgy', 'Razorclaw Crab', 'Ironshell Crab', 'Star Fragment'].forEach(name => assert.equal(names.has(name), true, `${name} is missing`));
 });
 
+test('includes common monster parts for elixir recipes', () => {
+  const names = new Set(ingredients.map(item => item.name));
+  ['Bokoblin Horn', 'Bokoblin Fang', 'Bokoblin Guts', 'Moblin Horn', 'Moblin Fang', 'Moblin Guts', 'Lizalfos Horn', 'Lizalfos Tail', 'Keese Eyeball', 'Chuchu Jelly', 'Horriblin Horn', 'Gibdo Bone'].forEach(name => assert.equal(names.has(name), true, `${name} is missing`));
+  assert.equal(ingredients.filter(item => item.groups?.includes('monster-part')).length >= 40, true);
+});
+
 test('ships a pictogram or image for every ingredient', () => {
   assert.equal(ingredients.every(item => item.image || (item.emoji && item.emoji !== '✦')), true);
 });

@@ -116,7 +116,9 @@ const supplementalIngredients = [
   { id: 'ironshell-crab', name: 'Ironshell Crab', category: 'Seafood', emoji: '🦀', groups: ['seafood'], image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/ironshell-crab.webp' },
   { id: 'star-fragment', name: 'Star Fragment', category: 'Ingredients', emoji: '⭐', image: 'https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/star-fragment.webp' }
 ];
-const completeIngredients = [...supplementalIngredients, ...ingredients];
+const monsterPartNames = ['Bokoblin Horn', 'Blue Bokoblin Horn', 'Black Bokoblin Horn', 'Silver Bokoblin Horn', 'Boss Bokoblin Horn', 'Bokoblin Fang', 'Bokoblin Guts', 'Moblin Horn', 'Blue Moblin Horn', 'Black Moblin Horn', 'Silver Moblin Horn', 'Moblin Fang', 'Moblin Guts', 'Lizalfos Horn', 'Blue Lizalfos Horn', 'Fire-Breath Lizalfos Horn', 'Ice-Breath Lizalfos Horn', 'Electric Lizalfos Horn', 'Lizalfos Talon', 'Lizalfos Tail', 'Keese Eyeball', 'Fire Keese Eyeball', 'Ice Keese Eyeball', 'Electric Keese Eyeball', 'Keese Wing', 'Chuchu Jelly', 'Red Chuchu Jelly', 'White Chuchu Jelly', 'Yellow Chuchu Jelly', 'Octorok Tentacle', 'Hinox Horn', 'Hinox Tooth', 'Hinox Guts', 'Horriblin Horn', 'Horriblin Claw', 'Horriblin Guts', 'Gibdo Bone', 'Gibdo Guts'];
+const monsterPartSupplemental = monsterPartNames.map(name => ({ id: slug(name), name, category: 'Monster Parts', emoji: '✦', groups: ['monster-part'], image: `https://zeldacentral.com/wp-content/uploads/totk/images/icons/materials/${slug(name)}.webp` }));
+const completeIngredients = [...supplementalIngredients, ...monsterPartSupplemental, ...ingredients];
 for (const [group, alternatives] of specialGroups) {
   if (!ingredients.some(item => item.groups?.includes(group))) throw new Error(`Unresolved group ${group}`);
   if (alternatives.length < 2) throw new Error(`Invalid alternatives for ${group}`);
