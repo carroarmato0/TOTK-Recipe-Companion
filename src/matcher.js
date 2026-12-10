@@ -18,6 +18,39 @@ export function getRecipeMatch(recipe, inventory = {}, catalog = []) {
   return { ...recipe, makeable: missing.length === 0, missing, maxCrafts };
 }
 
+export function resolveRecipeConsumption(recipe, inventory = {}, catalog = [], otherRecipes = [], choices = {}) {
+  const remaining = { ...inventory };
+  const selections = [];
+  const catalogIndex = new Map(catalog.map((item, index) => [item.id, index]));
+  const addSelection = (id, quantity) => {
+    const existing = selections.find(selection => selection.id === id);
+    if (existing) existing.quantity += quantity;
+    else selections.push({ id, quantity });
+    remaining[id] = (remaining[id] || 0) - quantity;
+  };
+  const candidatesFor = requirement => catalog.filter(item => item.groups?.includes(requirement.group) && (remaining[item.id] || 0) > 0);
+  for (const requirement of recipe.ingredients) {
+    if (!requirement.group) {
+      if ((remaining[requirement.id] || 0) < requirement.qty) return { valid: false, selections: [], inventory: { ...inventory } };
+      addSelection(requirement.id, requirement.qty);
+      continue;
+    }
+    for (let unit = 0; unit < requirement.qty; unit += 1) {
+      const candidates = candidatesFor(requirement);
+      const chosenId = choices[requirement.group];
+      const chosen = chosenId ? candidates.find(item => item.id === chosenId) : null;
+      if (chosenId && !chosen) return { valid: false, selections: [], inventory: { ...inventory } };
+      const candidate = chosen || candidates.map(item => {
+        const projected = { ...remaining, [item.id]: remaining[item.id] - 1 };
+        const futureCount = otherRecipes.reduce((count, otherRecipe) => count + (getRecipeMatch(otherRecipe, projected, catalog).makeable ? 1 : 0), 0);
+        return { item, futureCount };
+      }).sort((a, b) => b.futureCount - a.futureCount || (remaining[b.item.id] || 0) - (remaining[a.item.id] || 0) || catalogIndex.get(a.item.id) - catalogIndex.get(b.item.id))[0]?.item;
+      if (!candidate) return { valid: false, selections: [], inventory: { ...inventory } };
+      addSelection(candidate.id, 1);
+    }
+  }
+  return { valid: true, selections, inventory: remaining };
+}
 export function filterAndSortRecipes(recipes, inventory, options = {}) {
   const { category = 'All', effect = 'All', search = '', sort = 'name', makeableFirst = false, favoritesOnly = false, favorites = new Set() } = options;
   const needle = search.trim().toLowerCase();

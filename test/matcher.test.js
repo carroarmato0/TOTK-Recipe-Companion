@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes, validateImageAssets } from '../src/matcher.js';
+import { getRecipeMatch, filterAndSortRecipes, validateCatalog, validateRecipes, validateImageAssets, resolveRecipeConsumption } from '../src/matcher.js';
 import { formatRecipeShare, parseRecipeShare } from '../src/share.js';
 import { normalizeThemePreference, nextThemePreference, resolveTheme, THEME_STORAGE_KEY } from '../src/theme.js';
 import { ingredients } from '../data/ingredients.js';
@@ -108,6 +108,33 @@ test('uses touch-friendly mobile controls and single-column phone flow', () => {
 test('keeps recipe details usable on small screens', () => {
   const styles = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.match(styles, /@media\(max-width:760px\).*?\.recipe-dialog\{width:100%;max-width:none;max-height:92vh/s);
+});
+
+test('resolves grouped consumption conservatively and honors an explicit choice', () => {
+  const catalog = [
+    { id: 'plain', name: 'Plain Mushroom', groups: ['mushroom'] },
+    { id: 'rare', name: 'Rare Mushroom', groups: ['mushroom'] }
+  ];
+  const recipe = { id: 'skewer', ingredients: [{ group: 'mushroom', label: 'Any mushroom', qty: 1 }] };
+  const inventory = { plain: 4, rare: 1 };
+  assert.deepEqual(resolveRecipeConsumption(recipe, inventory, catalog).selections, [{ id: 'plain', quantity: 1 }]);
+  assert.deepEqual(resolveRecipeConsumption(recipe, inventory, catalog, [], { mushroom: 'plain' }).selections, [{ id: 'plain', quantity: 1 }]);
+});
+
+test('prefers a grouped ingredient that preserves more future recipes', () => {
+  const catalog = [
+    { id: 'plain', name: 'Plain Mushroom', groups: ['mushroom'] },
+    { id: 'special', name: 'Special Mushroom', groups: ['mushroom'] }
+  ];
+  const recipe = { id: 'skewer', ingredients: [{ group: 'mushroom', label: 'Any mushroom', qty: 1 }] };
+  const future = [{ id: 'special-recipe', ingredients: [{ id: 'special', qty: 1 }] }];
+  assert.deepEqual(resolveRecipeConsumption(recipe, { plain: 1, special: 1 }, catalog, future).selections, [{ id: 'plain', quantity: 1 }]);
+});
+test('offers a non-destructive cook confirmation flow', () => {
+  const app = fs.readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.match(app, /data-cook-confirm/);
+  assert.match(app, /data-cook-choice/);
+  assert.match(app, /saveInventory\(\);[\s\S]*render\(\);/);
 });
 
 test('uses the 4K viewport instead of reverting to the desktop content cap', () => {
