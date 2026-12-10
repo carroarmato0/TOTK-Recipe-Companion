@@ -20,6 +20,7 @@ Open <http://localhost:4173>. The site is static and needs no install step or bu
 - Share links use `#recipe=<id>` and open the recipe detail dialog. If Web Share is unavailable, the link is copied when clipboard access is available.
 - Image fields use high-resolution community-wiki recipe result imagery with safe fallbacks. No Nintendo assets are scraped, bundled, or presented as officially licensed.
 - The catalog contains all **228 numbered recipe-book entries**, including cooking-pot meals, baked/roasted/toasted dishes, frozen dishes, the hot-spring egg, and elixirs.
+- The inventory also includes standalone cooking items such as the five elemental fruits, even when a particular item is not printed as a named ingredient in the recipe table.
 
 ## Data and images
 

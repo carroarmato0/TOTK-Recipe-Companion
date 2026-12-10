@@ -87,11 +87,19 @@ const ingredients = allExact.map(name => {
   const category = broad === 'monster-part' ? 'Critters & Monster Parts' : broad ? groupLabel(broad) : 'Ingredients';
   return { id: slug(name), name, category, emoji: '✦', ...(groups.size ? { groups: [...groups] } : {}) };
 });
+const supplementalIngredients = [
+  { id: 'ice-fruit', name: 'Ice Fruit', category: 'Fruit', emoji: '❄️', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/d/da/TotK_Ice_Fruit_Icon.png' },
+  { id: 'fire-fruit', name: 'Fire Fruit', category: 'Fruit', emoji: '🔥', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/2/2d/TotK_Fire_Fruit_Icon.png' },
+  { id: 'shock-fruit', name: 'Shock Fruit', category: 'Fruit', emoji: '⚡', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/5/59/TotK_Shock_Fruit_Icon.png' },
+  { id: 'dazzlefruit', name: 'Dazzlefruit', category: 'Fruit', emoji: '✨', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/a/af/TotK_Dazzlefruit_Icon.png' },
+  { id: 'splash-fruit', name: 'Splash Fruit', category: 'Fruit', emoji: '💧', groups: ['fruit'], image: 'https://cdn.wikimg.net/en/zeldawiki/images/6/61/TotK_Splash_Fruit_Icon.png' }
+];
+const completeIngredients = [...supplementalIngredients, ...ingredients];
 for (const [group, alternatives] of specialGroups) {
   if (!ingredients.some(item => item.groups?.includes(group))) throw new Error(`Unresolved group ${group}`);
   if (alternatives.length < 2) throw new Error(`Invalid alternatives for ${group}`);
 }
 const js = value => JSON.stringify(value, null, 2).replace(/"([a-zA-Z_$][\w$]*)":/g, '$1:');
-await writeFile('data/ingredients.js', `export const ingredients = ${js(ingredients)};\n`);
+await writeFile('data/ingredients.js', `export const ingredients = ${js(completeIngredients)};\n`);
 await writeFile('data/recipes.js', `export const recipes = ${js(parsed)};\n`);
-console.log(`Imported ${parsed.length} recipes and ${ingredients.length} exact ingredients from ${source}`);
+console.log(`Imported ${parsed.length} recipes and ${completeIngredients.length} ingredients from ${source}`);

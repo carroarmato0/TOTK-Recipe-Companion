@@ -66,6 +66,11 @@ test('validates shipped catalog references and recipe ids', () => {
   assert.equal(validateRecipes(catalogRecipes, ingredients).valid, true);
 });
 
+test('includes elemental fruit inventory items', () => {
+  const names = new Set(ingredients.map(item => item.name));
+  ['Ice Fruit', 'Fire Fruit', 'Shock Fruit', 'Dazzlefruit', 'Splash Fruit'].forEach(name => assert.equal(names.has(name), true, `${name} is missing`));
+});
+
 test('ships a pictogram or image for every ingredient', () => {
   assert.equal(ingredients.every(item => item.image || (item.emoji && item.emoji !== '✦')), true);
 });

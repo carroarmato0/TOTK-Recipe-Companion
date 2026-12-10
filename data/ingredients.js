@@ -1,5 +1,45 @@
 export const ingredients = [
   {
+    id: "ice-fruit",
+    name: "Ice Fruit",
+    category: "Fruit",
+    emoji: "❄️",
+    groups: ["fruit"],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/d/da/TotK_Ice_Fruit_Icon.png"
+  },
+  {
+    id: "fire-fruit",
+    name: "Fire Fruit",
+    category: "Fruit",
+    emoji: "🔥",
+    groups: ["fruit"],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/2/2d/TotK_Fire_Fruit_Icon.png"
+  },
+  {
+    id: "shock-fruit",
+    name: "Shock Fruit",
+    category: "Fruit",
+    emoji: "⚡",
+    groups: ["fruit"],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/5/59/TotK_Shock_Fruit_Icon.png"
+  },
+  {
+    id: "dazzlefruit",
+    name: "Dazzlefruit",
+    category: "Fruit",
+    emoji: "✨",
+    groups: ["fruit"],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/a/af/TotK_Dazzlefruit_Icon.png"
+  },
+  {
+    id: "splash-fruit",
+    name: "Splash Fruit",
+    category: "Fruit",
+    emoji: "💧",
+    groups: ["fruit"],
+    image: "https://cdn.wikimg.net/en/zeldawiki/images/6/61/TotK_Splash_Fruit_Icon.png"
+  },
+  {
     id: "acorn",
     name: "Acorn",
     category: "Nut",
